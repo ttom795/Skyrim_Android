@@ -29,7 +29,7 @@ Everything comes from your own PC install of *The Elder Scrolls V: Skyrim* (2011
 | For building on PC | For playing on Android
 | :------------------ | -------------------:
 | TESV.exe | TESV.exe
-| TESV_Unpacked.exe |
+| TESV_Unpacked.exe | TESV_Unpacked.exe
 | d3dx9_42.dll (32-bit) | d3dx9_42.dll (32-bit)
 | binkw32.dll | binkw32.dll
 | X3DAudio1_7.dll (32-bit) | X3DAudio1_7.dll (32-bit)
