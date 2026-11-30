@@ -20,7 +20,7 @@ Youtube link below:
 - **Graphics:** For builds compiled with the current source, it uses a patched [dxvk-native](https://github.com/Joshua-Ashton/dxvk-native) (native-1.9.2b) that translates D3D9 to Vulkan 1.1.
 - **Platform:** SDL2 2.30.9 is used for the window, input, audio and the Android activity. There is an optional on-screen overlay for phones without a controller. XAudio2 is reimplemented on top of SDL2.
 
-# Instructions
+# Compilation
 
 ## Game files you need
 
@@ -131,22 +131,11 @@ Requirements: an arm64 Android phone with Android 9 or newer and Vulkan 1.1 (mos
 
 Everything the port writes goes into a `port` folder inside your Skyrim folder: `log.txt`, `last_exit.txt` and your saves (`port/save/Documents/My Games/Skyrim`). Nothing is stored in `Android/data`, so uninstalling the app keeps your saves.
 
-## Controls
-- Bluetooth, USB, and integrated controllers should work fine (Xbox layout by default; see Nintendo button layout).
-- The touch overlay shows a stick, A/B/X/Y, shoulders, Start and Back.
-
-## Troubleshooting
-`port/log.txt` in your Skyrim folder is rewritten on every launch, so please attach it if reporting a problem. It includes per-thread CPU use and a profile every 30 seconds.
-
 Switches: create an empty file with one of these names in `port/save/`:
 | File | Effect |
 |---|---|
 | `singlecore.txt` | Runs all of the game's threads on one core (slower, but rules out threading problems). |
 | `noprof.txt` | Turns off the sampling profiler in the log. |
-
-## Known issues
-- Music and voices in xWMA format play silent.
-- Performance on an Adreno 610 is low; use the Low preset and a low resolution.
 
 ## Legal
 The Elder Scrolls, Skyrim, Bethesda and all related names and assets belong to their respective owners. This project is not affiliated with or endorsed by them. Do not redistribute anything produced from the game or game files. Third-party code keeps its own licenses: SDL2 (zlib) in `android/app/jni/SDL2`, dxvk-native (zlib) in `android/app/jni/dxvk`.
