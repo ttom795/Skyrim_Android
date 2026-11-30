@@ -17,18 +17,8 @@ Youtube link below:
 ## Functionality
 - **Static recompilation.** This project is *not* a decompilation but a recompilation; Basically, it's just converting one type of code to another rather than re-creating the original source. `TESV.exe`, `d3dx9_42.dll`, `binkw32.dll` and `X3DAudio1_7.dll` are all recompiled.
 - **Multi-core:** the game's threads run on all cores, like on PC. ARM orders memory more loosely than x86, so the recompiler uses ARM's load-acquire/store-release instructions for shared memory to keep x86 behaviour.
-- **Graphics:** a patched [dxvk-native](https://github.com/Joshua-Ashton/dxvk-native) (native-1.9.2b) translates D3D9 to Vulkan 1.1. You must meet this requirement for the game to even launch, but most devices support it nowadays.
+- **Graphics:** For builds compiled with the current source, it uses a patched [dxvk-native](https://github.com/Joshua-Ashton/dxvk-native) (native-1.9.2b) that translates D3D9 to Vulkan 1.1.
 - **Platform:** SDL2 2.30.9 is used for the window, input, audio and the Android activity. There is an optional on-screen overlay for phones without a controller. XAudio2 is reimplemented on top of SDL2.
-
-## Port settings
-![Launcher](images/launcher.png)
-The app opens on a launcher before the game starts:
-- **Choose Skyrim folder**: where your game files are (see 3. Installing).
-- **Detail**: Low, Medium, High or Ultra, like the PC launcher. Low is the default and is what an Adreno 610 can manage.
-- **Resolution**: the screen's own resolution, or a lower one (down to 108p) that is stretched to fill the screen.
-- **Antialiasing, Anisotropic filtering, Texture quality, Shadow detail, Decal quantity, Radial blur quality, Object fade distance, Vertical sync**: the same options as the PC launcher.
-- **Touch controls**: show or hide the on-screen buttons.
-- **Nintendo button layout**: swaps A/B and X/Y on physical controllers.
 
 # Instructions
 
