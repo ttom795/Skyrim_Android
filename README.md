@@ -8,8 +8,8 @@ Discord: http://discord.gg/df3cK2JCqs
 
 Youtube link below:
 <div align="center">
-   <a href="https://www.youtube.com/watch?v=M5gTHARBuxI">
-     <img src="https://img.youtube.com/vi/M5gTHARBuxI/maxresdefault.jpg" width="75%">
+   <a href="https://www.youtube.com/watch?v=DydEO4N8CJk">
+     <img src="https://img.youtube.com/vi/DydEO4N8CJk/maxresdefault.jpg" width="75%">
    </a>
 </div>
 
