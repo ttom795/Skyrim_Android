@@ -17,7 +17,7 @@ body:
       placeholder: "0.50.3"
     validations:
       required: true
-      pattern: '^0\.50\.[0-3]$'
+      pattern: '^(0\.50\.[0-3])$'
       error: "Please do not open issue reports for outdated or testing builds, as mentioned in the release notes."
 
   - type: upload
