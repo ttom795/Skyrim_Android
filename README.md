@@ -13,9 +13,8 @@ Youtube link below:
    </a>
 </div>
 
-
 ## Functionality
-- **Static recompilation.** This project is *not* a decompilation but a recompilation; Basically, it's just converting one type of code to another rather than re-creating the original source. `TESV.exe`, `d3dx9_42.dll`, `binkw32.dll` and `X3DAudio1_7.dll` are all recompiled.
+- **Static recompilation.** This project is *not* a decompilation but a recompilation; Basically, it's just converting one type of code to another rather than re-creating the original source. `TESV.exe`, `d3dx9_42.dll`, `binkw32.dll` and `X3DAudio1_7.dll` are all recompiled. Up to version 0.23 and some SKSE functionality was done with assistance using Claude, with updates since primarily (again, SKSE) being done by hand.
 - **Multi-core:** the game's threads run on all cores, like on PC. ARM orders memory more loosely than x86, so the recompiler uses ARM's load-acquire/store-release instructions for shared memory to keep x86 behaviour.
 - **Graphics:** For builds compiled with the current source, it uses a patched [dxvk-native](https://github.com/Joshua-Ashton/dxvk-native) (native-1.9.2b) that translates D3D9 to Vulkan 1.1.
 - **Platform:** SDL2 2.30.9 is used for the window, input, audio and the Android activity. There is an optional on-screen overlay for phones without a controller. XAudio2 is reimplemented on top of SDL2.
