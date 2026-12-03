@@ -14,10 +14,10 @@ body:
     attributes:
       label: Game Version
       description: Enter the version you are currently using.
-      placeholder: "0.50.3"
+      placeholder: "0.50.5"
     validations:
       required: true
-      pattern: '^(0\.50\.[0-3])$'
+      pattern: '^(0\.50\.[0-5])$'
       error: "Please do not open issue reports for outdated or testing builds, as mentioned in the release notes."
 
   - type: upload
