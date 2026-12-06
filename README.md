@@ -6,11 +6,14 @@ This repository contains no game code or data. You need your own copy of the PC 
 
 Discord: http://discord.gg/df3cK2JCqs
 
-Youtube link below:
+Youtube links below:
 <div align="center">
-   <a href="https://www.youtube.com/watch?v=DydEO4N8CJk">
-     <img src="https://img.youtube.com/vi/DydEO4N8CJk/maxresdefault.jpg" width="75%">
-   </a>
+  <a href="https://www.youtube.com/watch?v=DydEO4N8CJk">
+    <img src="https://img.youtube.com/vi/DydEO4N8CJk/maxresdefault.jpg" width="49%">
+  </a>
+  <a href="https://www.youtube.com/watch?v=gk-1AfMn948">
+    <img src="https://img.youtube.com/vi/gk-1AfMn948/maxresdefault.jpg" width="49%">
+  </a>
 </div>
 
 ## Functionality
