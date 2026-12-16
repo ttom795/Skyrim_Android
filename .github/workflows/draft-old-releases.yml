@@ -1,0 +1,87 @@
+name: Draft old releases
+
+on:
+  release:
+    types: [released]   # a full (non pre-release) release is published
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Make the changes (unticked = preview only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draft-old-releases
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      APPLY: ${{ github.event_name == 'release' || inputs.apply }}
+    steps:
+      - name: Draft everything except the latest release
+        shell: bash
+        run: |
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          echo "Keeping latest release: $latest"
+
+          tags=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq '.[] | select(.draft == false) | .tag_name')
+
+          failed=0
+          while IFS= read -r tag; do
+            [[ -z "$tag" || "$tag" == "$latest" ]] && continue
+            if [[ "$APPLY" != "true" ]]; then
+              echo "Would draft: $tag"
+            elif gh release edit "$tag" --draft=true </dev/null >/dev/null; then
+              echo "Drafted: $tag"
+            else
+              echo "::error::Could not draft $tag"
+              failed=1
+            fi
+          done <<< "$tags"
+          exit "$failed"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Write RELEASES.md
+        shell: bash
+        run: |
+          # Only list releases whose git tag exists, to skip unfinished drafts
+          gh api --paginate "repos/$GH_REPO/git/matching-refs/tags" --jq '.[].ref' > "$RUNNER_TEMP/tags.txt"
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[]' > "$RUNNER_TEMP/releases.jsonl"
+
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+
+          {
+            printf '# Previous releases\n\n'
+            jq -rs --arg latest "$latest" --rawfile tags "$RUNNER_TEMP/tags.txt" '
+              ($tags | split("\n")) as $refs
+              | map(select(("refs/tags/" + .tag_name) as $r | $refs | index($r)))
+              | map(select(.tag_name != $latest))
+              | sort_by(.created_at) | reverse | .[]
+              | "## \(if (.name // "") == "" then .tag_name else .name end)\n\n"
+                + "Tag: `\(.tag_name)` · Downloads: \([.assets[].download_count] | add // 0)\n\n"
+                + "\(.body // "")\n"
+            ' "$RUNNER_TEMP/releases.jsonl"
+          } > RELEASES.md
+
+          if [[ "$APPLY" != "true" ]]; then
+            cat RELEASES.md
+            exit 0
+          fi
+
+          git add RELEASES.md
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update RELEASES.md"
+            git push
+          fi

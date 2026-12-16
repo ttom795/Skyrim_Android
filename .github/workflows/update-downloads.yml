@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Draft old releases"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -15,16 +18,69 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-
-      - name: Install dependencies
-        run: pip install requests
-
       - name: Update download statistics
-        run: python .github/scripts/update_downloads.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/releases/latest" > "$RUNNER_TEMP/latest.json"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from urllib.parse import quote
+
+          START = "<!-- DOWNLOAD_STATS_START -->"
+          END = "<!-- DOWNLOAD_STATS_END -->"
+
+          def row(name, count):
+              name = name.replace("|", "\\|")
+              return f"| {name} | {count:,} |"
+
+          # Latest release: live from GitHub
+          latest = json.loads(Path(os.environ["RUNNER_TEMP"], "latest.json").read_text(encoding="utf-8"))
+          version = latest["name"] or latest["tag_name"]
+          total = sum(a["download_count"] for a in latest["assets"])
+          rows = [row(version, total)]
+
+          # Previous releases: from RELEASES.md
+          history = Path("RELEASES.md")
+          text = history.read_text(encoding="utf-8") if history.exists() else ""
+          heading = ""
+          for line in text.splitlines():
+              if line.startswith("## "):
+                  heading = line[3:]
+              m = re.fullmatch(r"Tag: `(.+)` · Downloads: (\d+)", line)
+              if m and m[1] != latest["tag_name"]:
+                  count = int(m[2])
+                  total += count
+                  rows.append(row(heading, count))
+
+          badge = f"https://img.shields.io/badge/Release%20Downloads-{quote(f'{total:,}')}-blue"
+          block = "\n".join([
+              START,
+              f"![Release Downloads]({badge})",
+              "",
+              f"**Latest version: {version}**",
+              "",
+              "| Release | Downloads |",
+              "|---|---:|",
+              *rows,
+              "",
+              f"**Total downloads: {total:,}**",
+              END,
+          ])
+
+          readme_path = Path("README.md")
+          readme = readme_path.read_text(encoding="utf-8")
+          if START in readme and END in readme:
+              before, rest = readme.split(START, 1)
+              after = rest.split(END, 1)[1]
+              readme = before.rstrip() + "\n\n" + block + after
+          else:
+              readme = readme.rstrip() + "\n\n" + block + "\n"
+          readme_path.write_text(readme, encoding="utf-8")
+          print(f"Updated download statistics: {total:,}")
+          PY
 
       - name: Commit changes
         run: |
