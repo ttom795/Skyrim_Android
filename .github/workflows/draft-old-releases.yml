@@ -1,8 +1,6 @@
 name: Draft old releases
 
 on:
-  release:
-    types: [released]   # a full (non pre-release) release is published
   workflow_dispatch:
     inputs:
       apply:
