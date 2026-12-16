@@ -13,10 +13,10 @@ Discord: http://discord.gg/df3cK2JCqs
 Youtube links below:
 <div align="center">
   <a href="https://www.youtube.com/watch?v=DydEO4N8CJk">
-    <img src="https://img.youtube.com/vi/DydEO4N8CJk/maxresdefault.jpg" width="49%">
+    <img src="https://img.youtube.com/vi/DydEO4N8CJk/maxresdefault.jpg">
   </a>
   <a href="https://www.youtube.com/watch?v=gk-1AfMn948">
-    <img src="https://img.youtube.com/vi/gk-1AfMn948/maxresdefault.jpg" width="49%">
+    <img src="https://img.youtube.com/vi/gk-1AfMn948/maxresdefault.jpg">
   </a>
 </div>
 
