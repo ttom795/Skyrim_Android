@@ -77,7 +77,7 @@ jobs:
 
           block = "\n".join([
               START,
-              f"![Release Downloads]({badge})",
+              f'<picture><img src="{badge}" alt="Release Downloads"></picture>',
               "",
               f"**Latest version: {version}**",
               "",
