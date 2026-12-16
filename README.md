@@ -26,7 +26,42 @@ Youtube links below:
 ## Download Statistics
 
 <!-- DOWNLOAD_STATS_START -->
+![Release Downloads](https://img.shields.io/badge/Release%20Downloads-75%2C756-blue)
 
+| Release | Downloads |
+|---|---:|
+| Version 0.60.2 | 1,714 |
+| Version 0.60.1 | 2,641 |
+| Version 0.50.8 | 5,317 |
+| Version 0.50.7 | 1,846 |
+| Version 0.50.6 | 248 |
+| Version 0.50.5 | 1,666 |
+| Version 0.50.4 | 1,287 |
+| Version 0.50.3 | 3,484 |
+| Version 0.50.2 | 696 |
+| Version 0.50.1 | 1,495 |
+| Version 0.40.5 | 5,927 |
+| Version 0.40.1 | 10,382 |
+| Version 0.30.15 | 3,041 |
+| Version 0.30.6 | 10,730 |
+| Version 0.30.5 | 1,852 |
+| Version 0.30.4 | 332 |
+| Version 0.27.6 | 4,947 |
+| Version 0.27.5 | 3,712 |
+| Version 0.27.3 | 1,532 |
+| Version 0.27.2 | 872 |
+| Version 0.25.1 | 2,414 |
+| Version 0.25 | 1,159 |
+| Version 0.24.2 | 1,941 |
+| Version 0.23 | 3,522 |
+| Version 0.22 | 241 |
+| Version 0.21 | 1,400 |
+| Version 0.20 | 125 |
+| Version 0.19.1 | 43 |
+| Version 0.18 | 1,131 |
+| Version 0.17 | 59 |
+
+**Total downloads: 75,756**
 <!-- DOWNLOAD_STATS_END -->
 
 </td>
