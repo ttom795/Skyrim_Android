@@ -25,6 +25,10 @@ Youtube links below:
   
 ## Download Statistics
 
+Previous versions have been hidden due to the port's icon used. Older, reworked builds will be made available in the future.
+
+<a href="RELEASES.md"><img src="https://img.shields.io/badge/Release_Notes-View-blue"></a>
+
 <!-- DOWNLOAD_STATS_START -->
 ![Release Downloads](https://img.shields.io/badge/Release%20Downloads-75%2C756-blue)
 
