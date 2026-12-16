@@ -1,3 +1,7 @@
+<table>
+<tr>
+<td width="70%" valign="top">
+
 # The Elder Scrolls V: Skyrim (PC, 2011) for Android
 
 An unofficial "native" Android port of the original 2011 PC version of *The Elder Scrolls V: Skyrim* (not Special Edition). It should run on any arm64 phone with Vulkan 1.1 and is tested on a Snapdragon device with an Adreno 610 GPU (Retroid Pocket Duo Lite, if anyone is curious).
@@ -15,6 +19,19 @@ Youtube links below:
     <img src="https://img.youtube.com/vi/gk-1AfMn948/maxresdefault.jpg" width="49%">
   </a>
 </div>
+
+</td>
+<td width="30%" valign="top">
+  
+## Download Statistics
+
+<!-- DOWNLOAD_STATS_START -->
+
+<!-- DOWNLOAD_STATS_END -->
+
+</td>
+</tr>
+</table>
 
 ## Functionality
 - **Static recompilation.** This project is *not* a decompilation but a recompilation; Basically, it's just converting one type of code to another rather than re-creating the original source. `TESV.exe`, `d3dx9_42.dll`, `binkw32.dll` and `X3DAudio1_7.dll` are all recompiled. Up to version 0.23 and some SKSE functionality was done with assistance using Claude, with updates since primarily (again, SKSE) being done by hand.
