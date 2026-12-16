@@ -3,6 +3,8 @@ name: Update Download Statistics
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_run:
     workflows: ["Draft old releases"]
     types: [completed]
