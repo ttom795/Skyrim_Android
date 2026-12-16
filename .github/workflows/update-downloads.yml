@@ -1,3 +1,4 @@
+
 name: Update Download Statistics
 
 on:
@@ -21,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh api "repos/$GH_REPO/releases/latest" > "$RUNNER_TEMP/latest.json"
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
           python3 - <<'PY'
           import json, os, re
           from pathlib import Path
@@ -34,35 +35,65 @@ jobs:
               name = name.replace("|", "\\|")
               return f"| {name} | {count:,} |"
 
-          # Latest release: live from GitHub
-          latest = json.loads(Path(os.environ["RUNNER_TEMP"], "latest.json").read_text(encoding="utf-8"))
-          version = latest["name"] or latest["tag_name"]
-          total = sum(a["download_count"] for a in latest["assets"])
-          rows = [row(version, total)]
+          # Fetch all published releases
+          pages = json.loads(Path(os.environ["RUNNER_TEMP"], "releases.json").read_text(encoding="utf-8"))
+          releases = [r for page in pages for r in page]
+          published = [r for r in releases if not r["draft"] and not r["prerelease"]]
+          published.sort(key=lambda r: r["published_at"] or "", reverse=True)
 
-          # Previous releases: from RELEASES.md
+          published_tags = {r["tag_name"] for r in published}
+          published_total = 0
+          published_rows = []
+
+          for release in published:
+              name = release["name"] or release["tag_name"]
+              count = sum(a["download_count"] for a in release["assets"])
+              published_total += count
+              published_rows.append(row(name, count))
+
+          # Read archived releases from RELEASES.md
           history = Path("RELEASES.md")
-          text = history.read_text(encoding="utf-8") if history.exists() else ""
+          history_text = history.read_text(encoding="utf-8") if history.exists() else ""
+          archived_total = 0
+          archived_rows = []
           heading = ""
-          for line in text.splitlines():
+
+          for line in history_text.splitlines():
               if line.startswith("## "):
                   heading = line[3:]
               m = re.fullmatch(r"Tag: `(.+)` · Downloads: (\d+)", line)
-              if m and m[1] != latest["tag_name"]:
+              if m and m[1] not in published_tags:
                   count = int(m[2])
-                  total += count
-                  rows.append(row(heading, count))
+                  archived_total += count
+                  archived_rows.append(row(heading or m[1], count))
+
+          # Calculate totals
+          total = published_total + archived_total
+          version = published[0]["name"] or published[0]["tag_name"] if published else "None"
 
           badge = f"https://img.shields.io/badge/Release%20Downloads-{quote(f'{total:,}')}-blue"
+
           block = "\n".join([
               START,
               f"![Release Downloads]({badge})",
               "",
               f"**Latest version: {version}**",
               "",
+              "### Published Releases",
+              "",
               "| Release | Downloads |",
               "|---|---:|",
-              *rows,
+              *(published_rows or ["| None | 0 |"]),
+              "",
+              f"**Published downloads: {published_total:,}**",
+              "",
+              "### Archived Releases",
+              "",
+              "| Release | Downloads |",
+              "|---|---:|",
+              *(archived_rows or ["| None | 0 |"]),
+              "",
+              f"**Archived downloads: {archived_total:,}**",
               "",
               f"**Total downloads: {total:,}**",
               END,
@@ -70,14 +101,18 @@ jobs:
 
           readme_path = Path("README.md")
           readme = readme_path.read_text(encoding="utf-8")
+
           if START in readme and END in readme:
               before, rest = readme.split(START, 1)
               after = rest.split(END, 1)[1]
               readme = before.rstrip() + "\n\n" + block + after
           else:
               readme = readme.rstrip() + "\n\n" + block + "\n"
+
           readme_path.write_text(readme, encoding="utf-8")
-          print(f"Updated download statistics: {total:,}")
+          print(f"Published: {published_total:,}")
+          print(f"Archived: {archived_total:,}")
+          print(f"Total downloads: {total:,}")
           PY
 
       - name: Commit changes
