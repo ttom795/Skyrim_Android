@@ -37,25 +37,18 @@ jobs:
               name = name.replace("|", "\\|")
               return f"| {name} | {count:,} |"
 
-          # Fetch all published releases
           pages = json.loads(Path(os.environ["RUNNER_TEMP"], "releases.json").read_text(encoding="utf-8"))
           releases = [r for page in pages for r in page]
-          published = [r for r in releases if not r["draft"] and not r["prerelease"]]
-          published.sort(key=lambda r: r["published_at"] or "", reverse=True)
-
-          published_tags = {r["tag_name"] for r in published}
-          published_total = 0
-          published_rows = []
-
-          for release in published:
-              name = release["name"] or release["tag_name"]
-              count = sum(a["download_count"] for a in release["assets"])
-              published_total += count
-              published_rows.append(row(name, count))
 
           # Read archived releases from RELEASES.md
           history = Path("RELEASES.md")
           history_text = history.read_text(encoding="utf-8") if history.exists() else ""
+
+          release_lookup = {
+              r["tag_name"]: sum(a["download_count"] for a in r["assets"])
+              for r in releases
+          }
+
           archived_total = 0
           archived_rows = []
           heading = ""
@@ -63,31 +56,20 @@ jobs:
           for line in history_text.splitlines():
               if line.startswith("## "):
                   heading = line[3:]
+
               m = re.fullmatch(r"Tag: `(.+)` · Downloads: (\d+)", line)
-              if m and m[1] not in published_tags:
-                  count = int(m[2])
+
+              if m:
+                  tag = m[1]
+                  count = release_lookup.get(tag, int(m[2]))
                   archived_total += count
-                  archived_rows.append(row(heading or m[1], count))
+                  archived_rows.append(row(heading or tag, count))
 
-          # Calculate totals
-          total = published_total + archived_total
-          version = published[0]["name"] or published[0]["tag_name"] if published else "None"
-
-          badge = f"https://img.shields.io/badge/Release%20Downloads-{quote(f'{total:,}')}-blue"
+          badge = f"https://img.shields.io/badge/Archived%20Downloads-{quote(f'{archived_total:,}')}-blue"
 
           block = "\n".join([
               START,
-              f'<picture><img src="{badge}" alt="Release Downloads"></picture>',
-              "",
-              f"**Latest version: {version}**",
-              "",
-              "### Published Releases",
-              "",
-              "| Release | Downloads |",
-              "|---|---:|",
-              *(published_rows or ["| None | 0 |"]),
-              "",
-              f"**Published downloads: {published_total:,}**",
+              f'<picture><img src="{badge}" alt="Archived Downloads"></picture>',
               "",
               "### Archived Releases",
               "",
@@ -96,8 +78,6 @@ jobs:
               *(archived_rows or ["| None | 0 |"]),
               "",
               f"**Archived downloads: {archived_total:,}**",
-              "",
-              f"**Total downloads: {total:,}**",
               END,
           ])
 
@@ -112,9 +92,7 @@ jobs:
               readme = readme.rstrip() + "\n\n" + block + "\n"
 
           readme_path.write_text(readme, encoding="utf-8")
-          print(f"Published: {published_total:,}")
-          print(f"Archived: {archived_total:,}")
-          print(f"Total downloads: {total:,}")
+          print(f"Archived downloads: {archived_total:,}")
           PY
 
       - name: Commit changes
@@ -123,6 +101,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           if ! git diff --cached --quiet; then
-            git commit -m "Update release download statistics"
+            git commit -m "Update archived release download statistics"
             git push
           fi
